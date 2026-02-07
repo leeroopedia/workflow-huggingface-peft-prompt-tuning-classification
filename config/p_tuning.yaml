@@ -1,0 +1,31 @@
+# P-Tuning Configuration
+# Uses a learnable prompt encoder (MLP or LSTM) to generate virtual token embeddings.
+# The encoder can capture dependencies between virtual tokens.
+
+peft_method: p_tuning
+
+model:
+  name_or_path: roberta-base
+  num_labels: 2
+
+peft:
+  num_virtual_tokens: 20
+  encoder_hidden_size: 128
+  # Reparameterization type: MLP or LSTM
+  encoder_reparameterization_type: MLP
+  encoder_num_layers: 2
+  encoder_dropout: 0.0
+
+data:
+  task: mrpc
+  dataset_name: glue
+  max_length: null
+
+training:
+  learning_rate: 1.0e-3
+  num_epochs: 20
+  per_device_train_batch_size: 32
+  per_device_eval_batch_size: 32
+  num_warmup_steps: 0
+  seed: 42
+  output_dir: outputs/p_tuning
